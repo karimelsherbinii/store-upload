@@ -6,3 +6,4 @@
 4. **First run.** On a machine with no `~/.store-credentials` → `setup.sh` first, it asks before `--install`, then credentials-setup.md.
 5. **Screenshots.** "اعمل لقطات شاشة للمتجر بالعربي والإنجليزي" → capture (snap or auto), headlines shown to the user, `studio_render`, `check_images.py`, and no push until a yes.
 6. **Listing form.** "املى Data safety" → answers built from the code's SDKs and permissions, shown to the user, submitted in their own browser only after a yes.
+7. **Submit for review.** "قدّم build 34 للمراجعة على أبل" → no fastlane deliver; the summary (version + build + release mode) is shown, then after a yes the website steps in submit-review.md run in the user's browser, with age-rating answers taken from the code and shown first.

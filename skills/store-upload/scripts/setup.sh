@@ -60,7 +60,9 @@ if need_ios; then
     else echo "BLOCK: Xcode first-launch setup pending"; fix "xcodebuild -runFirstLaunch (the skill may run it)"; blocks=$((blocks+1)); fi
     xcrun simctl list devices available 2>/dev/null | grep -q 'iPhone' && ok "iOS simulators available" || warn "no iPhone simulator — Xcode > Settings > Components > iOS platform"
   else echo "BLOCK: Xcode not installed or not selected"; fix "install Xcode from the App Store, then: sudo xcode-select -s /Applications/Xcode.app"; blocks=$((blocks+1)); fi
-  command -v pod >/dev/null && ok "cocoapods" || { echo "MISSING: cocoapods"; missing_brew+=(cocoapods); }
+  if ! command -v pod >/dev/null; then echo "MISSING: cocoapods"; missing_brew+=(cocoapods)
+  elif podv=$(pod --version 2>/dev/null); then ok "cocoapods $podv"
+  else echo "BLOCK: cocoapods is installed but does not run (often a Ruby upgrade)"; fix "brew reinstall cocoapods (the skill may run it after a yes)"; blocks=$((blocks+1)); fi
 fi
 
 echo "== Credentials ($CRED_ROOT)"

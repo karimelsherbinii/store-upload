@@ -51,7 +51,7 @@ Every script is in `${CLAUDE_SKILL_DIR}/scripts/`. Call it as `bash "${CLAUDE_SK
 `upload_android.sh --promote-from internal|alpha|beta --version-code N --package PKG --track production [--rollout 0.2] --confirmed`
 
 - This moves a build that is already tested, without uploading it again.
-- iOS has no equivalent here: the user submits the TestFlight build for App Review in App Store Connect.
+- iOS has no promote script. Submitting a TestFlight build for App Review is done on the App Store Connect website, in the user's own browser, after a yes. No script automates it yet: `fastlane deliver` fails non-interactively. Steps and the new age-rating questions are in [submit-review.md](references/submit-review.md).
 
 ## Confirmation gate (never skipped)
 
@@ -71,7 +71,7 @@ Ask "أرفع؟" in the user's language. Only after a yes, pass `--confirmed`.
 - The default Android track is `internal`.
 - `production` only when the user names it. Restate that it reaches real users and ask again.
 - An app never published on Play only accepts `--status draft`.
-- Submitting for review, and accepting any store agreement, is the user's job.
+- Submitting for review is the user's decision. It needs its own yes, and is done in their browser ([submit-review.md](references/submit-review.md)). Accepting any store agreement is the user's job.
 
 ## Hard rules
 
@@ -97,5 +97,6 @@ Details are in [screenshots.md](references/screenshots.md).
 - [credentials-setup.md](references/credentials-setup.md): Play service account, App Store Connect key, keystore, first store record.
 - [screenshots.md](references/screenshots.md): capture, Studio MCP, sizes.
 - [listing.md](references/listing.md): pull/edit/push, character limits, forms with no API.
+- [submit-review.md](references/submit-review.md): submit an iOS build for App Review (website steps, age-rating questions).
 - [errors.md](references/errors.md): build and store errors with their fixes.
 - [evals.md](references/evals.md): run these before changing this file.

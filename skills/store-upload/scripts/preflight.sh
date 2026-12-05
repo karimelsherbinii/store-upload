@@ -36,7 +36,11 @@ if [ "$PLATFORM" != "ios" ]; then
 fi
 if [ "$PLATFORM" != "android" ]; then
   command -v xcodebuild >/dev/null && ok "$(xcodebuild -version 2>/dev/null | head -1)" || b "Xcode missing"
-  command -v pod >/dev/null && ok "cocoapods" || warn "cocoapods missing — brew install cocoapods (needed if ios/Podfile exists)"
+  if [ -f "$REPO/ios/Podfile" ]; then
+    if ! command -v pod >/dev/null; then b "cocoapods missing and ios/Podfile exists — brew install cocoapods"
+    elif podv=$(pod --version 2>/dev/null); then ok "cocoapods $podv"
+    else b "cocoapods is installed but does not run (often a Ruby upgrade) — brew reinstall cocoapods"; fi
+  fi
 fi
 
 echo "== Credentials profile"

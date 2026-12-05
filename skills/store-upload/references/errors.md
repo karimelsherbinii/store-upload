@@ -41,6 +41,7 @@ mark them.
 | `Provisioning profile doesn't include the … entitlement` | capability (Push, Sign in with Apple, Associated Domains) not enabled on the App ID | enable it under developer.apple.com → Identifiers, archive again |
 | `archive build number is X, expected N` (our check) | Info.plist hardcodes `CFBundleVersion` | set it to `$(FLUTTER_BUILD_NUMBER)` and `CFBundleShortVersionString` to `$(FLUTTER_BUILD_NAME)` |
 | Pod errors / `Unable to find a specification` | stale CocoaPods | `cd ios && pod repo update && pod install` |
+| `pod` crashes before doing anything (Ruby `LoadError` / `cannot load such file`) **(seen)** | Homebrew upgraded Ruby under CocoaPods | `brew reinstall cocoapods`; setup.sh and preflight.sh now run `pod --version` to catch it |
 | `xcodebuild failed to load a required plug-in … run 'xcodebuild -runFirstLaunch'` **(seen)** | Xcode was updated and its first-launch setup never ran | `xcodebuild -runFirstLaunch`, confirm with `xcodebuild -checkFirstLaunchStatus` (exit 0); simulator-service warnings during it are harmless for an archive |
 | `You have not agreed to the Xcode license agreements` **(seen)** | Xcode updated | the user runs `sudo xcodebuild -license accept` (needs their password) |
 | `error: the following command failed with exit code 0 but produced no further output` **(seen)** | compiler noise printed under `-quiet` | not a failure — trust the exit code and the `IPA=` line |
@@ -57,6 +58,8 @@ mark them.
 | `ITMS-90717: Invalid App Store Icon` | 1024 icon has alpha | regenerate without transparency (`flutter_launcher_icons` `remove_alpha_ios: true`) |
 | `ITMS-91053: Missing API declaration` (email after processing) | privacy manifest lacks a required-reason API | add `PrivacyInfo.xcprivacy` entries (or update the plugin that uses the API) |
 | Build stuck "Missing Compliance" in TestFlight | export-compliance not declared | answer in App Store Connect, or `ITSAppUsesNonExemptEncryption` (credentials-setup §5) |
+| `fastlane deliver` asks "setup deliver?" and stops **(seen)** | no `fastlane/Deliverfile` in the working folder | no script submits for review yet; use the website ([submit-review.md](submit-review.md)) |
+| `deliver` crashes on age-rating / content-rights / export-compliance prompts **(seen)** | Apple's mandatory age-rating questions (Social Media, Shared Location, Dating, Messaging…) need answers at the first submit of a version, and deliver cannot answer them non-interactively | answer them on the version page, then Add for Review → Submit ([submit-review.md](submit-review.md)) |
 
 Upload succeeded but nothing in TestFlight after an hour → check the email of the account
 holder: processing rejections arrive by email, not through altool.
