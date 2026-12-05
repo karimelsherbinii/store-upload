@@ -1,6 +1,6 @@
 # store-upload: ship Flutter apps to Google Play and the App Store from Claude Code
 
-[![GitHub stars](https://img.shields.io/github/stars/karimelsherbinii/claude-skills?style=social)](https://github.com/karimelsherbinii/claude-skills/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/karimelsherbinii/store-upload?style=social)](https://github.com/karimelsherbinii/store-upload/stargazers)
 
 Upload a Flutter app from your Mac to **Google Play** and **App Store / TestFlight**, make **store screenshots**, and manage the **store listing**, all by asking Claude in plain English or Arabic. No dashboard, no CI, no clicking through consoles.
 
@@ -59,11 +59,13 @@ flowchart LR
 You need a Mac with Flutter (iOS needs macOS, Android works anywhere) and Node 22+ for the screenshot MCP.
 
 ```bash
-claude plugin marketplace add karimelsherbinii/claude-skills
+claude plugin marketplace add karimelsherbinii/store-upload
 ```
 ```bash
-claude plugin install store-upload@karim-skills
+claude plugin install store-upload@store-upload
 ```
+
+Already using the [karim-skills](https://github.com/karimelsherbinii/claude-skills) marketplace? `claude plugin install store-upload@karim-skills` installs the same plugin.
 
 Restart Claude Code, then say:
 
@@ -138,10 +140,10 @@ The MCP server has four tools: `studio_describe` (templates and sizes), `studio_
 ## Updating
 
 ```bash
-claude plugin marketplace update karim-skills
+claude plugin marketplace update store-upload
 ```
 ```bash
-claude plugin update store-upload@karim-skills
+claude plugin update store-upload@store-upload
 ```
 
 ## What's inside
@@ -180,4 +182,8 @@ The MCP uses the public Screenshot Studio page. Without a network connection the
 
 ---
 
-If store-upload saved you a release headache, please ⭐ [star the repo](https://github.com/karimelsherbinii/claude-skills) so other Flutter developers can find it.
+If store-upload saved you a release headache, please ⭐ [star the repo](https://github.com/karimelsherbinii/store-upload) so other Flutter developers can find it.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

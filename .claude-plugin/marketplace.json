@@ -1,0 +1,18 @@
+{
+  "name": "store-upload",
+  "owner": {
+    "name": "Karim Fathy",
+    "url": "https://github.com/karimelsherbinii"
+  },
+  "metadata": {
+    "description": "Ship Flutter apps to Google Play and the App Store from Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "store-upload",
+      "source": "./",
+      "description": "Ship Flutter apps to Google Play and the App Store from your Mac: setup, signed builds, uploads with a confirmation gate, promote, store screenshots via Screenshot Studio, and store listings as files."
+    }
+  ]
+}
