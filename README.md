@@ -186,4 +186,6 @@ If store-upload saved you a release headache, please ⭐ [star the repo](https:/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[AGPL-3.0](LICENSE) © 2026 Karim Fathy.
+
+You can use, change and share store-upload freely, including at work. If you distribute a modified version, or offer it to others as a service, you must publish your source under the same license. Versions up to 1.0.4 were released under MIT.
